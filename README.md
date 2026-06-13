@@ -40,3 +40,4 @@ docker run -p 8080:80 medicare-frontend:latest
 This project currently includes a login page scaffold only.
 
 - Tailwind configured
+- Signup page implemented
