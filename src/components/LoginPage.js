@@ -25,7 +25,7 @@ export default function LoginPage({ onSwitchToSignup }) {
     <main className="flex min-h-screen items-center justify-center p-6">
       <section className="w-full max-w-xl rounded-3xl border border-slate-200 bg-white p-10 shadow-xl shadow-slate-200/40">
         <div className="mb-8 text-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-secondary">Medicare</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-primary">Medicare</p>
           <h1 className="mt-4 text-4xl font-semibold text-text">Welcome back.</h1>
           <p className="mt-2 text-slate-600">Sign in to access your secure healthcare dashboard.</p>
         </div>
@@ -63,7 +63,7 @@ export default function LoginPage({ onSwitchToSignup }) {
 
           <button
             type="submit"
-            className="w-full rounded-2xl bg-primary px-5 py-3 text-base font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
+            className="w-full rounded-2xl bg-primary px-5 py-3 text-base font-semibold text-white transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
             disabled={submitted}
           >
             {submitted ? 'Signing in...' : 'Sign in'}
@@ -76,7 +76,7 @@ export default function LoginPage({ onSwitchToSignup }) {
             <button
               type="button"
               onClick={onSwitchToSignup}
-              className="font-semibold text-primary underline transition hover:text-blue-700"
+              className="font-semibold text-accent underline transition hover:text-primary"
             >
               Create an account
             </button>

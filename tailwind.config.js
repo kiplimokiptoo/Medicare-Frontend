@@ -5,9 +5,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#1D4ED8",
-        secondary: "#0EA5E9",
-        accent: "#10B981",
+        primary: "#10B981",
+        secondary: "#FFFFFF",
+        accent: "#2563EB",
         surface: "#F8FAFC",
         text: "#0F172A"
       }
