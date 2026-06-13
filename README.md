@@ -41,3 +41,4 @@ This project currently includes a login page scaffold only.
 
 - Tailwind configured
 - Signup page implemented
+- Docker build and run instructions
