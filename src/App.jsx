@@ -1,11 +1,13 @@
 import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage from './components/LoginPage';
 import SignupPage from './components/SignupPage';
 import Home from './components/Home';
 import AppointmentPage from './components/AppointmentPage';
+import Departments from './components/Departments';
+import Header from './components/Header';
 
 function App() {
-  const [showSignup, setShowSignup] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userName, setUserName] = useState('');
 
@@ -21,23 +23,34 @@ function App() {
 
   const handleLogout = () => {
     setIsAuthenticated(false);
-    setShowSignup(false);
     setUserName('');
   };
 
+  if (!isAuthenticated) {
+    return (
+      <Router>
+        <Routes>
+          <Route path="/login" element={<LoginPage onSwitchToSignup={() => {}} onLogin={handleLogin} />} />
+          <Route path="/signup" element={<SignupPage onSwitchToLogin={() => {}} onSignup={handleSignup} />} />
+          <Route path="*" element={<Navigate to="/login" />} />
+        </Routes>
+      </Router>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      {isAuthenticated ? (
-        <>
-          <Home userName={userName} onLogout={handleLogout} />
-          <AppointmentPage />
-        </>
-      ) : showSignup ? (
-        <SignupPage onSwitchToLogin={() => setShowSignup(false)} onSignup={handleSignup} />
-      ) : (
-        <LoginPage onSwitchToSignup={() => setShowSignup(true)} onLogin={handleLogin} />
-      )}
-    </div>
+    <Router>
+      <div className="min-h-screen bg-slate-50">
+        <Header userName={userName} onLogout={handleLogout} />
+        <Routes>
+          <Route path="/home" element={<Home />} />
+          <Route path="/departments" element={<Departments />} />
+          <Route path="/appointment" element={<AppointmentPage />} />
+          <Route path="/" element={<Navigate to="/home" />} />
+          <Route path="*" element={<Navigate to="/home" />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
